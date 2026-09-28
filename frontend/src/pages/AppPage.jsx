@@ -198,9 +198,6 @@ export default function AppPage() {
 return (
   <div className="flex h-screen bg-slate-900 text-white overflow-hidden">
 
-    {/* SIDEBAR */}
-    <ChatSidebar />
-
     {/* MAIN */}
     <div className="flex-1 flex">
 
