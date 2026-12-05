@@ -1,0 +1,26 @@
+{
+  "chunks": [
+    {"id": "courses-audit", "doc_id": "course-handbook", "text": "An auditor attends lectures without earning credits or a final grade. Auditing requires written permission from the instructor."},
+    {"id": "courses-extension", "doc_id": "course-handbook", "text": "For an extension on an individual assignment, email the instructor at least two working days before its deadline."},
+    {"id": "courses-appeal", "doc_id": "course-handbook", "text": "To contest a final course grade, submit a written appeal to the department chair within ten working days of the grade being posted."},
+    {"id": "courses-lab", "doc_id": "course-handbook", "text": "Bring your student card to borrow laboratory equipment. Return instruments to the lab desk before the building closes."},
+    {"id": "courses-transcript", "doc_id": "course-handbook", "text": "Official transcripts for a job application can be ordered in the registrar portal. The registrar sends a sealed digital copy to the employer."},
+    {"id": "courses-credit", "doc_id": "course-handbook", "text": "Work placements count toward course credit only after a faculty adviser approves a learning agreement before the placement begins."},
+    {"id": "careers-mentor", "doc_id": "career-handbook", "text": "Students arrange a practice job interview with an alumni mentor through the careers portal. The mentor gives feedback after the rehearsal."},
+    {"id": "careers-resume", "doc_id": "career-handbook", "text": "The writing desk reviews a one-page resume at a drop-in appointment. Bring the vacancy description and a printed copy of your resume."},
+    {"id": "careers-portfolio", "doc_id": "career-handbook", "text": "For each portfolio project, describe the problem, link the source code, and distinguish the work you personally contributed from your team's work."},
+    {"id": "careers-reference", "doc_id": "career-handbook", "text": "To request an employment reference from a lecturer, send the lecturer the job description, your resume, and the date the employer needs the letter."},
+    {"id": "careers-credit", "doc_id": "career-handbook", "text": "For academic credit on an internship, the student must obtain a signed learning agreement from the faculty adviser before starting work."},
+    {"id": "careers-fair", "doc_id": "career-handbook", "text": "The autumn recruiting fair is open to all students. Employers reserve tables in advance and students may attend without booking."}
+  ],
+  "cases": [
+    {"query": "Can I sit in on lectures without getting a grade, and whose permission do I need?", "relevant_chunk_ids": ["courses-audit"]},
+    {"query": "Who handles a challenge to my final mark, and how long do I have?", "relevant_chunk_ids": ["courses-appeal"]},
+    {"query": "How can a company receive a certified copy of my academic record?", "relevant_chunk_ids": ["courses-transcript"]},
+    {"query": "Which approval do I need before an internship can count toward my degree?", "relevant_chunk_ids": ["courses-credit", "careers-credit"]},
+    {"query": "How can I rehearse answering interview questions and get feedback?", "relevant_chunk_ids": ["careers-mentor"]},
+    {"query": "How do I show which part of a team coding project was mine?", "relevant_chunk_ids": ["careers-portfolio"]},
+    {"query": "What should I give a professor who will write a letter for an employer?", "relevant_chunk_ids": ["careers-reference"]},
+    {"query": "What do I need to bring for help revising my CV for a particular vacancy?", "relevant_chunk_ids": ["careers-resume"]}
+  ]
+}
