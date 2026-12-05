@@ -16,12 +16,20 @@ import pickle
 from fastapi.responses import StreamingResponse
 import json
 
+try:
+    from backend.retrieval import EMBEDDER, RERANKER, semantic_candidates, rerank
+except ModuleNotFoundError as exc:
+    if exc.name != "backend":
+        raise
+    from retrieval import EMBEDDER, RERANKER, semantic_candidates, rerank
+
 
 class AskRequest(BaseModel):
     question: str
     doc_ids: list[str] 
     mode: str = "study"
     user_profile: str | None = ""
+
 
 load_dotenv()
 app = FastAPI()
@@ -38,12 +46,12 @@ indexes = {}      # doc_id -> faiss index
 doc_chunks = {}   # doc_id -> lista de chunks
 chat_memory = {}   # doc_id -> lista de mensajes
 
-model = SentenceTransformer("all-MiniLM-L6-v2")
+model = SentenceTransformer(EMBEDDER)
 
 from sentence_transformers import CrossEncoder
 
 print("Loading reranker model...")
-reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
+reranker = CrossEncoder(RERANKER)
 print("Reranker loaded")
 
 UPLOAD_DIR = "uploads"
@@ -87,36 +95,8 @@ def embed_text(texts):
 
 # ===== VECTOR SEARCH =====
 def search_multiple_chunks(question: str, doc_ids: list[str], k: int = 5):
-    all_candidates = []
-    
-    # 1. Embedding Search
-    q_emb = model.encode(question, normalize_embeddings=True)
-    q_emb = np.array([q_emb]).astype("float32")
-
-    # Iterate over all active PDFs
-    for doc_id in doc_ids:
-        if doc_id in indexes:
-            index = indexes[doc_id]
-            chunks = doc_chunks[doc_id]
-            
-            distances, indices = index.search(q_emb, 10) 
-            
-            for i in indices[0]:
-                if i != -1 and i < len(chunks):
-                    all_candidates.append(chunks[i])
-
-    if not all_candidates:
-        return []
-
-    # 2. Global Reranking
-    pairs = [(question, chunk["text"]) for chunk in all_candidates]
-    scores = reranker.predict(pairs)
-    
-    scored_chunks = list(zip(scores, all_candidates))
-    scored_chunks.sort(key=lambda x: x[0], reverse=True)
-
-    # 3. Final Top-K
-    return [chunk for _, chunk in scored_chunks[:k]]
+    candidates = semantic_candidates(question, doc_ids, indexes, doc_chunks, model)
+    return rerank(question, candidates, reranker)[:k]
 
 @app.get("/")
 def health_check():

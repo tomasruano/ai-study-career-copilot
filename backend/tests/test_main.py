@@ -103,6 +103,23 @@ def test_search_unknown_document(backend):
     assert result == []
 
 
+def test_search_reranks_candidates_before_taking_top_k(backend):
+    class Index:
+        def search(self, query_embedding, k):
+            return np.array([[0.9, 0.8]]), np.array([[0, 1]])
+
+    backend.model.encode.return_value = [0.1, 0.2, 0.3]
+    backend.indexes["doc-1"] = Index()
+    backend.doc_chunks["doc-1"] = [
+        {"id": "less-relevant", "text": "A weak match", "page": 1},
+        {"id": "relevant", "text": "The supporting evidence", "page": 2},
+    ]
+    backend.reranker.predict.return_value = [0.1, 0.9]
+
+    result = backend.search_multiple_chunks("What supports the recommendation?", ["doc-1"], k=1)
+    assert result == [backend.doc_chunks["doc-1"][1]]
+
+
 def test_extract_text_from_valid_pdf(backend):
     pdf_path = Path(__file__).resolve().parents[1] / "test.pdf"
 

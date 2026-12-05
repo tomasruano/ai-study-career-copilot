@@ -306,7 +306,7 @@ This project is under active development.
 - Generated responses may contain inaccuracies.
 - Scanned PDFs may require OCR support.
 - Citations should be checked against the original documents.
-- Basic automated backend tests are implemented. Full integration tests and RAG evaluation benchmarks are planned.
+- The [retrieval benchmark](backend/evaluation/README.md) covers a small labeled corpus. Full integration tests are planned.
 - The application is intended primarily for local use and experimentation.
 
 ## 🗺️ Roadmap
@@ -331,7 +331,7 @@ This project is under active development.
 - [ ] Docker deployment.
 - [ ] Improved error handling.
 - [ ] Performance benchmarking.
-- [ ] RAG evaluation framework.
+- [x] RAG retrieval evaluation framework (Recall@K and MRR).
 
 ### Future Features
 
