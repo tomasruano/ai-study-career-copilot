@@ -11,7 +11,11 @@
     {"id": "careers-portfolio", "doc_id": "career-handbook", "text": "For each portfolio project, describe the problem, link the source code, and distinguish the work you personally contributed from your team's work."},
     {"id": "careers-reference", "doc_id": "career-handbook", "text": "To request an employment reference from a lecturer, send the lecturer the job description, your resume, and the date the employer needs the letter."},
     {"id": "careers-credit", "doc_id": "career-handbook", "text": "For academic credit on an internship, the student must obtain a signed learning agreement from the faculty adviser before starting work."},
-    {"id": "careers-fair", "doc_id": "career-handbook", "text": "The autumn recruiting fair is open to all students. Employers reserve tables in advance and students may attend without booking."}
+    {"id": "careers-fair", "doc_id": "career-handbook", "text": "The autumn recruiting fair is open to all students. Employers reserve tables in advance and students may attend without booking."},
+    {"id": "courses-appeal-assignment", "doc_id": "course-handbook", "text": "To dispute an assignment mark, contact the instructor within two days. Final course grades follow a separate appeal process."},
+    {"id": "courses-transcript-unofficial", "doc_id": "course-handbook", "text": "Students may download an unofficial transcript for personal use. Employers requiring a certified transcript must obtain an official copy through the registrar."},
+    {"id": "careers-interview-employer", "doc_id": "career-handbook", "text": "Employers can schedule a real job interview through the careers portal. Students seeking interview practice should book a rehearsal with a mentor."},
+    {"id": "careers-reference-academic", "doc_id": "career-handbook", "text": "For an academic reference for postgraduate study, send the lecturer your research interests and course transcript."}
   ],
   "cases": [
     {"query": "Can I sit in on lectures without getting a grade, and whose permission do I need?", "relevant_chunk_ids": ["courses-audit"]},
@@ -21,6 +25,10 @@
     {"query": "How can I rehearse answering interview questions and get feedback?", "relevant_chunk_ids": ["careers-mentor"]},
     {"query": "How do I show which part of a team coding project was mine?", "relevant_chunk_ids": ["careers-portfolio"]},
     {"query": "What should I give a professor who will write a letter for an employer?", "relevant_chunk_ids": ["careers-reference"]},
-    {"query": "What do I need to bring for help revising my CV for a particular vacancy?", "relevant_chunk_ids": ["careers-resume"]}
+    {"query": "What do I need to bring for help revising my CV for a particular vacancy?", "relevant_chunk_ids": ["careers-resume"]},
+    {"query": "My final result seems wrong. Whom do I write to and by when?", "relevant_chunk_ids": ["courses-appeal"]},
+    {"query": "How do I get an official academic record sent directly to a prospective employer?", "relevant_chunk_ids": ["courses-transcript"]},
+    {"query": "Who gives feedback after a mock interview?", "relevant_chunk_ids": ["careers-mentor"]},
+    {"query": "What documents should accompany a request for a job recommendation letter?", "relevant_chunk_ids": ["careers-reference"]}
   ]
 }

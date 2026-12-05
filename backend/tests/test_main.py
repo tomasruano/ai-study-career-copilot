@@ -1,12 +1,15 @@
 import importlib.util
 import sys
 import types
+from io import BytesIO
 from pathlib import Path
 from unittest.mock import MagicMock
 
 import numpy as np
 import pytest
 from fastapi.testclient import TestClient
+from pypdf import PdfWriter
+from pypdf.errors import PdfReadError
 
 
 @pytest.fixture
@@ -115,3 +118,36 @@ def test_search_reranks_candidates_before_taking_top_k(backend):
 
     result = backend.search_multiple_chunks("What supports the recommendation?", ["doc-1"], k=1)
     assert result == [backend.doc_chunks["doc-1"][1]]
+
+
+def test_extract_text_from_valid_pdf(backend):
+    pdf_path = Path(__file__).resolve().parents[1] / "test.pdf"
+
+    text = backend.extract_text_from_pdf(pdf_path.read_bytes())
+
+    assert "Hello PDF" in text
+
+
+def test_extract_text_from_invalid_pdf(backend):
+    with pytest.raises(PdfReadError):
+        backend.extract_text_from_pdf(b"this is not a PDF document")
+
+
+def test_extract_text_from_blank_pdf_page(backend):
+    writer = PdfWriter()
+    writer.add_blank_page(width=612, height=792)
+    pdf_stream = BytesIO()
+    writer.write(pdf_stream)
+
+    text = backend.extract_text_from_pdf(pdf_stream.getvalue())
+
+    assert text == ""
+
+
+def test_extract_text_from_pdf_without_pages(backend):
+    pdf_stream = BytesIO()
+    PdfWriter().write(pdf_stream)
+
+    text = backend.extract_text_from_pdf(pdf_stream.getvalue())
+
+    assert text == ""
