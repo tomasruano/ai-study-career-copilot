@@ -1,11 +1,12 @@
 # 🧠 AI Study & Career Copilot
 
 ![License](https://img.shields.io/badge/License-MIT-green)
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Python](https://img.shields.io/badge/Python-3.14-blue)
 ![Backend](https://img.shields.io/badge/Backend-FastAPI-009688)
 ![Frontend](https://img.shields.io/badge/Frontend-React-61DAFB)
 ![LLM](https://img.shields.io/badge/LLM-Ollama-black)
 ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)
+[![Backend CI](https://github.com/tomasruano/ai-study-career-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/tomasruano/ai-study-career-copilot/actions/workflows/ci.yml)
 
 <p align="center">
   <img width="400" alt="AI Study & Career Copilot" src="https://github.com/user-attachments/assets/e9ea2bb9-3c21-4c3f-95d2-102b7da4279f" />
@@ -142,7 +143,7 @@ This approach makes the project useful for documents that users may not want to 
 
 Make sure you have the following installed:
 
-- Python 3.10 or newer.
+- Python 3.14 (tested version).
 - Node.js and npm.
 - Git.
 - [Ollama](https://ollama.com/).
@@ -305,7 +306,7 @@ This project is under active development.
 - Generated responses may contain inaccuracies.
 - Scanned PDFs may require OCR support.
 - Citations should be checked against the original documents.
-- Automated evaluation and testing are planned improvements.
+- Basic automated backend tests are implemented. Full integration tests and RAG evaluation benchmarks are planned.
 - The application is intended primarily for local use and experimentation.
 
 ## 🗺️ Roadmap
@@ -324,9 +325,9 @@ This project is under active development.
 
 ### Engineering Improvements
 
-- [ ] Automated unit tests.
+- [x] Automated unit tests.
 - [ ] Integration tests.
-- [ ] GitHub Actions CI.
+- [x] GitHub Actions CI.
 - [ ] Docker deployment.
 - [ ] Improved error handling.
 - [ ] Performance benchmarking.
